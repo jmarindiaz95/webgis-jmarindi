@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang= "en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASU Parking Lot Finder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<!-- I added the ASU logo in the header section -->
+<body>
+    <header>
+        <h1>ASU Parking Lot Finder</h1>
+        <div class="header-nav">
+            <img src="asu_logo.png" alt="ASU Logo" class="logo">
+        </div>
+        <nav> <a href = "#">Map</a> | <a href = "#">About</a> </nav>
+    </header>
+<main>
+    <aside class = "sidebar">
+        <h2>Layers</h2>
+        <label><input type="checkbox" checked> Lot 59</label>
+        <label><input type="checkbox"> Rural Rd.</label>
+        <label><input type="checkbox"> Lot 58 </label>
+        <label><input type="checkbox"> Lot 72</label>
+
+        <h2>Additional Layers</h2>
+        <ul class="data_sources">
+            <li><a href = "https://www.az511.com" target="_blank">Traffic</a></li>
+            <li><a href = "https://www.accuweather.com/en/us/phoenix/85003/weather-forecast/346935" target="_blank">Weather</a></li>
+        </ul>
+ 
+
+    </aside>
+    <div class = "map-wrapper">
+        <div id = "map"> <iframe width="825" height="850" src="https://www.openstreetmap.org/export/embed?bbox=-111.95892333984376%2C33.40557918807712%2C-111.89549446105957%2C33.437028266753536&amp;layer=mapnik" style="border: 1px solid black"></iframe><br/><small><a href="https://www.openstreetmap.org/#map=15/33.42131/-111.92721">View Larger Map</a></small></div>
+        <button class="map-control">Locate me</button>
+    </div>
+
+</main>
+<footer><p>GIS 494/598 - ASU Lot Finder</p></footer>
+</html>
+
+
