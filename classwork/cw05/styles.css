@@ -1,0 +1,87 @@
+/* I added styles for the logo and the data sources (links colors) */
+
+footer {
+    margin: 0;
+    padding: 2 px;
+    box-sizing: border-box;
+}
+
+body {font-family: 'Times New Roman', serif;
+        height: 100vh; display: flex;
+        flex-direction: column;
+}
+
+main {display:flex; flex:1; overflow:hidden;}
+
+header {
+    background-color: #c15275;
+    color: white;
+    padding: 16px 20px;
+}
+
+.logo {
+    height: 50px;
+    width: 50 px;
+    margin-right: 10px;
+}
+
+
+header nav a {
+    color: #1425eb;
+    margin-left: 16px;
+    text-decoration: none;
+}
+
+.sidebar {background: #c8b71a; padding: 20px;
+            width: 300px; overflow-y: auto; border-right: 1px solid #ccc;
+    
+}
+
+#map{width: 100%; height: 100%; background: #dfe9f3;}
+
+.data_sources a {
+   color: #14ebd2;
+}
+
+.data_sources li {
+    margin-bottom: 8px;
+}
+
+.map-wrapper {flex: 1; position: relative;}
+footer {background: #222; color: #ccc; padding: 10px 40px; font-size: 20px;}
+
+@media (max-width: 768px) {
+    main {flex-direction: column;}
+    .sidebar {width: 100%; max-height: 200px; border-right: none; border-bottom: 1px solid #ccc;}
+    .map-wrapper {flex: 1; width: 100%; height: 400px;}
+}
+
+
+.map-control {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        z-index: 1000;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 10px 14px;
+    }
+
+
+.count-box {background: white; padding: 6px 10px;}    
+
+.count-box, .legend {
+    background: white;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.legend i {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 6px;
+    vertical-align: -2px;
+    border: 1px solid #555;
+}
