@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang= "en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cool Corridors | Shaded routes to cooling centers in Tempe </title>
+    <meta name="description" content="In search of shaded routes to cooling centers in Tempe">
+    <link rel="stylesheet" href="styles.css">
+    <script src="js/app.js" defer></script>
+</head>
+
+<!-- I added the Cool Corridors logo in the header section -->
+<header>
+    <a class ="brand" href = "index.html">
+        <img src = "images/logo.svg" alt="Cool Corridors Logo" class="logo">
+        <span>Cool Corridors</span>
+    </a>
+    <nav aria-label="Main navigation"> 
+        <a href = "index.html" aria-current="page">Home</a> 
+        <a href = "map.html">Map</a> 
+        <a href = "#signup">Sign up</a>
+    </nav>
+</header>
+
+<main>
+    <section id = "about">
+        <h1>Shade is infraestructure</h1>
+        <p class ="lead">Shade is an essential part of urban infrastructure, providing relief from the heat and improving overall quality of life.</p>
+        <img class ="banner" src="images/banner.svg" alt="Shketch of a street with a bus stop, providing shade for pedestrians">
+        <p> Our goal is to create a network of shaded routes that connect residents to cooling centers, ensuring comfort and safety during hot weather.</p>
+    </section>
+
+    <section id="routes">
+        <h2> This summer's routes</h2>
+        <p class = "modes">
+            <button type="button" data-mode="walk">Walk</button>
+            <button type="button" data-mode="bike">Bike</button>
+            <button type="button" data-mode="drive">Drive</button> 
+        </p>
+        <div class="routes"></div>
+    </section>
+      
+    <section id = "schedule">
+        <h2>Walk Schedule</h2>
+        <p> Walks start at the bus stop listed. Bring water. We stop at every shade gap to measure it.</p>
+        <div class="table-wrap">
+            <table class="schedule">
+                <caption>Weekly walks, June though September</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Route</th>
+                        <th scope="col">Day</th>
+                        <th scope="col">Start</th>
+                        <th scope="col">Meet at</th>
+                        <th scope="col">Leader</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Library Loop</td><td>Monday</td><td>7:00 AM</td><td>Tempe Transportation Center, bay 3</td><td>Marisol</td></tr>
+                    <tr><td>Apache Line</td><td>Tuesday</td><td>7:00 AM</td><td>Apache and Rural streetcar stop</td><td>Dev</td></tr>
+                    <tr><td>Mill Avenue walk</td><td>Thursday</td><td>6:30 PM</td><td>Tempe Beach Park entrance</td><td>Priya</td></tr>
+                    <tr><td>McClintock Crossing</td><td>Saturday</td><td>6:30 AM</td><td>McClintock and Southern, northbound stop</td><td>Thomas</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id = "signup">
+        <h2>Walk with us</h2>
+        <form>
+            <div class = "field">
+                <label for = "name">Name:</label>
+                <input id = "name" name = "name" type="text" autocomplete="name" required>
+            </div>
+            <div class = "field">
+                <label for = "email">Email:</label>
+                <input id = "email" name = "email" type="email" autocomplete="email" required>
+            </div>
+            <div class = "field">
+                <label for = "phone">Phone (optional)</label>
+                <input id = "phone" name = "phone" type="tel" autocomplete="tel">
+            </div>
+            <div class = "field">
+                <label for = "route">Preferred route</label>
+                <select id = "route" name = "route" required>
+                    <option value="library">Library Loop</option>
+                    <option value="apache">Apache Line</option>
+                    <option value="mill">Mill Avenue walk</option>
+                    <option value="mcclintock">McClintock Crossing</option>
+                </select>
+            </div>
+            <fieldset>
+                <legend>Days you can walk</legend>
+                <label><input type="checkbox" name="days" value="mon"> Monday</label>
+                <label><input type="checkbox" name="days" value="tue"> Tuesday</label>
+                <label><input type="checkbox" name="days" value="thu"> Thursday</label>
+                <label><input type="checkbox" name="days" value="sat"> Saturday</label>
+            </fieldset>
+            <fieldset>
+                <legend>Have you walked with us before?</legend>
+                <label><input type="radio" name="before" value="yes"> Yes</label>
+                <label><input type="radio" name="before" value="no"> No</label>
+            </fieldset>
+            <div class = "field">
+                <label for = "notes">Anything we should know?</label>
+                <textarea id = "notes" name = "notes" rows="4"></textarea>
+            </div>
+            <button type="submit">Sign Up</button>
+            <button type="reset">Clear Form</button>
+            
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>Cool Corridors is a volunteer project, not an emergency service.</p>
+    <h2> Data Sources</h2>
+    <ul>
+        <li><a href="https://www.openstreetmap.org">OpenStreetMap contributors</a> - base map</li>
+        <li><a href="https://www.hrn.azmag.gov">Heat Relief Network</a> - cooling center locations</li>
+        <li>Shade measurements by Cool Corridors volunteers</li>
+    </ul>
+</footer>
+</html>
+
+
