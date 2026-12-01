@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1,user-scalable=no" />
+
+    <title>Legend component card style | Sample | ArcGIS Maps SDK for JavaScript</title>
+
+    <!-- Load Calcite components from CDN -->
+    <script type="module" src="https://js.arcgis.com/calcite-components/3.3.3/calcite.esm.js"></script>
+
+    <!-- Load the ArcGIS Maps SDK for JavaScript from CDN -->
+    <script src="https://js.arcgis.com/4.34/"></script>
+
+    <!-- Load Map components from CDN-->
+    <script type="module" src="https://js.arcgis.com/4.34/map-components/"></script>
+
+    <!-- Makes the map fill the window. -->
+    <style>
+      html,
+      body {
+        margin: 0;
+      }
+
+      arcgis-map {
+        display: block;
+        height: 100vh;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Added a new basemap, with a defined zoom and center. -->
+    <arcgis-map item-id="10f5128431d44f9180d9936834100ac5" basemap="gray-vector" zoom="8" center="-99.17,19.40">
+      <arcgis-zoom slot="top-left"></arcgis-zoom>
+      <!-- Shows layer symbols as cards. -->
+      <arcgis-legend legend-style="card" slot="bottom-left"></arcgis-legend>
+    </arcgis-map>
+    <script type="module">
+            const esriConfig = await $arcgis.import("@arcgis/core/config.js");
+            //esriConfig.apiKey = "YOUR_API_KEY";
+    </script>
+  </body>
+</html>
