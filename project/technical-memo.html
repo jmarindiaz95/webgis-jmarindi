@@ -1,32 +1,65 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Technical memo</title>
-  <link rel="stylesheet" href="report.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Architecture decision record for the ASU Internship Hub public deployment." name="description"/>
+<title>Technical Memo - Public Application and Persistent PostGIS</title>
+<link href="report.css" rel="stylesheet"/>
 </head>
 <body class="memo">
-  <nav class="toolbar" aria-label="Document tools">
-    <a href="report.html">Team report</a>
-    <button type="button" onclick="window.print()">Save as PDF</button>
-  </nav>
-  <main>
-    <section class="sheet">
-      <h1>Advanced Technical Extension: Hosting the app in the Cloud</h1>
-      <p class="meta">Jesus Marin Diaz. GIS 598. November 30, 2026.</p>
-      <p class="small"><strong>Application:</strong> <a href="https://asu-internship-hub.onrender.com/">asu-internship-hub.onrender.com</a><br><strong>Code:</strong> <a href="https://github.com/jmarindiaz95/ASU_Internship_Hub">github.com/jmarindiaz95/ASU_Internship_Hub</a></p>
-      <p>We needed a public link that people could use for at least a week, even when our computers were off. The application also needed to keep its collected jobs after a restart and continue using Python and PostGIS.</p>
-      <p>The local version already worked. A temporary tunnel could have shared it quickly, but the Mac and its internet connection would still have needed to stay on. We chose to host the application and database online instead.</p>
-      <p>We used Render to run the existing Docker application and a separate PostgreSQL database with PostGIS. Render provided the public HTTPS address. Waitress runs the Flask application, which connects to the hosted database through its connection settings. This reused the code we had and avoided moving to a different database system.</p>
-      <p>We added the hosting configuration, allowed the public hostname, and adjusted the application for HTTPS. Startup creates missing database objects and applies changes without emptying the tables. Local and hosted databases stay separate. GitHub holds the code and database structure, not a synchronized copy of the job records.</p>
-      <h2>Costs</h2>
-      <p>The selected Render plans were free. The limit is that the website sleeps after 15 idle minutes and collection pauses while it sleeps. The free database has 1 GB of storage and expires after 30 days. This covers the presentation period, but a longer deployment needs another retention or hosting plan.</p>
-      <p>We also found a slow query after deployment. The database was repeatedly converting full job records to JSON. We changed the view so that it only does this for records with saved corrections. One local query fell from 1.209 seconds to 0.014 seconds and returned the same count of 675. This was a diagnostic check, not a load test. The public endpoints worked after the fix, and the full local suite later passed 83 tests.</p>
-      <p>If collection must run all the time, it needs an always running service or a separate scheduler. If the app must stay online beyond the free database period, the database needs to be upgraded or moved before it expires. More users would also require a proper traffic test before choosing larger resources.</p>
-      <p class="small">Render documentation: <a href="https://render.com/docs/free">free plan limits</a>, <a href="https://render.com/docs/web-services">web services</a>, and <a href="https://render.com/docs/postgresql-extensions">PostGIS support</a>. Checked November 30, 2026. The configuration is in <code>render.yaml</code>; the database fix is commit <code>f6a2bff</code>.</p>
-      <p class="small">Codex helped discuss the options, prepare code and configuration, debug the query, run checks, and draft this memo. The team is responsible for reviewing it before submission.</p>
-    </section>
-  </main>
+<nav aria-label="Document tools" class="toolbar">
+
+<a href="report.html">Team report</a>
+<button onclick="window.print()" type="button">Print / save as PDF</button>
+</nav>
+<main>
+<section aria-labelledby="memo-title" class="sheet">
+
+<h1 id="memo-title">Public hosting with a separate persistent PostGIS database</h1>
+<p class="meta">Jesus Marin Diaz. GIS 598. November 30, 2026. Technical memo.</p>
+<p class="compact"><strong>Application:</strong> <a href="https://asu-internship-hub.onrender.com/">asu-internship-hub.onrender.com</a><br/><strong>Code:</strong> <a href="https://github.com/jmarindiaz95/ASU_Internship_Hub">github.com/jmarindiaz95/ASU_Internship_Hub</a></p>
+<h2>Requirement that forced a choice</h2>
+<p>The final application needed a public URL that other people could access for at least a week, independently of a developer’s laptop. It also needed to preserve collected records across application restarts and support the existing Python/PostGIS architecture. A browser-only copy would not provide the database-backed filters or background collection.</p>
+<h3>Alternatives considered</h3>
+<table>
+<thead><tr><th>Option</th><th>Fit with the requirement</th></tr></thead>
+<tbody>
+<tr><td>Continue local hosting</td><td>Already worked, but access depended on the developer’s computer and did not provide the required independent public service.</td></tr>
+<tr><td>Temporary tunnel to the Mac</td><td>Fast to establish, but continued availability still depended on the Mac and its network connection. It did not satisfy the intended independent week-long deployment.</td></tr>
+<tr><td>Hosted web service and database</td><td>Runs independently, retains records in a managed database, and supports the existing Python application with PostGIS.</td></tr>
+</tbody>
+</table>
+<h2>Decision</h2>
+<p>Deploy the existing Docker-based Flask/Waitress application on Render and connect it to a separate managed PostgreSQL database with PostGIS enabled. Use the free compute plans for the short presentation period. The public URL points to the hosted application, while its private database connection is supplied through <code>DATABASE_URL</code>.</p>
+<p>Keep native and Docker development databases independent. GitHub distributes code, schema, and source settings; it does not synchronize collected records between these databases. The hosted database was populated by its own collection runs.</p>
+<h3>Why this choice</h3>
+<p>The repository already contained a Dockerfile and database initialization code. Render supported that runtime, PostGIS, and a public HTTPS endpoint. Separating application compute from database storage preserved the relational model and prevented normal web-service rebuilds from recreating the dataset. A blueprint made the two services and their connection reproducible.</p>
+
+</section>
+<section aria-labelledby="consequences-title" class="sheet">
+
+<h2 id="consequences-title">Costs and verification</h2>
+<h3>Implementation and operating cost</h3>
+<p>Implementation required a Render blueprint, automatic PostGIS initialization, an allowed public hostname, HTTPS-aware application responses, and deployment checks. It introduced two hosted services, separate local and remote datasets, and an additional release step after code reaches GitHub.</p>
+<p>The selected service plans were free at deployment. The tradeoff is operational: the web service sleeps after 15 idle minutes, delaying the next request and pausing the in-process scheduler. Free PostgreSQL storage is limited to 1 GB and expires after 30 days. These limits cover a short presentation window but do not establish a permanent hosting arrangement [1].</p>
+<h3>Failure encountered and response</h3>
+<p>After the database filled, a deployment exposed slow effective-record queries and failed health checks. The database view converted complete records to JSON even when no corrections existed. The fix reads unchanged rows directly and applies JSON corrections only to records containing overrides.</p>
+<p>One local diagnostic query returned the same 675-record count in 0.014 seconds instead of 1.209 seconds. This is a single diagnostic comparison, not a load benchmark. After the fix, the public health, metadata, listing, and main-page endpoints responded successfully. A later full local run with PostgreSQL/PostGIS and Node.js available passed all 83 tests.</p>
+<h3>What would change the decision</h3>
+<ul>
+<li><strong>Continuous collection:</strong> move scheduled collection to an always-running worker or a managed scheduler, rather than depending on an idle-sensitive web process.</li>
+<li><strong>Longer retention:</strong> upgrade or migrate the database before the free database expires.</li>
+<li><strong>Higher traffic or data volume:</strong> measure realistic concurrent load, revisit compute and storage, and consider query caching or collection isolation.</li>
+<li><strong>Different institutional requirements:</strong> reassess the provider if university hosting, access controls, backup guarantees, or deployment policies become mandatory.</li>
+</ul>
+<h3>Evidence and references</h3>
+<p class="compact">Implementation: <code>render.yaml</code>, <code>server.py</code>, <code>hub/config.py</code>, <code>hub/db.py</code>, and <code>db/schema.sql</code>. Deployment commit <code>e386341</code>; performance correction <code>f6a2bff</code>.</p>
+<p class="compact">[1] Render: <a href="https://render.com/docs/free">free-plan limits</a>, <a href="https://render.com/docs/web-services">web services</a>, and <a href="https://render.com/docs/postgresql-extensions">PostgreSQL extensions</a>. Consulted November 30, 2026.</p>
+<p class="compact">Codex assisted with discussing the hosting choice, configuration, debugging, validation, and drafting this memo. The author is responsible for its content.</p>
+
+</section>
+</main>
 </body>
 </html>

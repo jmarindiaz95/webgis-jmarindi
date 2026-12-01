@@ -1,30 +1,31 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Advanced technical extension</title>
-  <link rel="stylesheet" href="report.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Advanced technical extension</title>
+<link href="report.css" rel="stylesheet"/>
 </head>
 <body>
-  <main>
-    <section class="sheet">
+<main>
+<section class="sheet">
 <div class="document-links">
 <p><strong>Application:</strong> <a href="https://asu-internship-hub.onrender.com/">https://asu-internship-hub.onrender.com/</a></p>
 <p><strong>Code:</strong> <a href="https://github.com/jmarindiaz95/ASU_Internship_Hub">https://github.com/jmarindiaz95/ASU_Internship_Hub</a></p>
 </div>
-      <h1>Automatic collection with PostGIS</h1>
-      <p class="meta">ASU Internship Hub. Advanced technical extension. November 30, 2026.</p>
+<h1>Automatic collection with PostGIS</h1>
+<p class="meta">ASU Internship Hub. Advanced technical extension. November 30, 2026.</p>
 <p>The advanced extension is the automatic collection system connected to PostGIS. We needed to update listings from several websites without rebuilding a spreadsheet each time. Python runs the collection and writes the updates to the database.</p>
 <p>The scheduler checks which sources are due. Source adapters read the listings, the processing functions assign fields and labels, and the database adds or updates each record. It stores source URLs, check dates, and supporting text. This code is in <code>hub/collectors.py</code>, <code>hub/pages.py</code>, <code>hub/domain.py</code>, and <code>hub/locations.py</code>.</p>
 <p>Each accepted listing is saved as it is read. If a later page fails, the records already saved remain available. Locks prevent overlapping collection runs. The system also keeps different versions of description text when it changes. Users can inspect source information without waiting for the whole collection to finish.</p>
-      <h2>Database</h2>
+<h2>Database</h2>
 <p>PostgreSQL stores employers, opportunities, locations, and source records in separate tables. <code>companies</code> stores employers, while <code>opportunities</code> stores each position and its attributes. This lets several jobs share one employer record. <code>locations</code> stores addresses and map points, and <code>opportunity_locations</code> connects them to jobs. A job can have more than one location. PostGIS stores points in EPSG:4326 and uses <a href="https://postgis.net/docs/ST_Distance.html"><code>ST_Distance</code></a> to calculate straight line distance from Memorial Union.</p>
 <p>New records are added and existing records are updated. The database keeps source links, check dates, and changed descriptions. It is not emptied after each collection or deployment. Matching is mainly based on URLs, so the same job under different URLs can still appear more than once.</p>
-      <h2>Testing</h2>
+<h2>Testing</h2>
 <p>The full local test suite passed 83 tests with PostgreSQL/PostGIS and Node.js available. Tests cover filters, deadlines, location labels, saved corrections, interface behavior, and transit files. We also checked the public page, details window, and route switches in a browser. Windows restart was tested during development.</p>
 <p>We found a slow database query after deployment. It was repeatedly converting complete records to JSON. A change to the database view reduced one local query from 1.209 seconds to 0.014 seconds and returned the same count of 675. This was one diagnostic check, not a test of many simultaneous users.</p>
-    </section>
-  </main>
+</section>
+<section class="sheet"><h1>Public hosting with Render</h1><p>The second extension example is the public deployment. The application runs in a Docker container on Render, with a separate managed PostgreSQL database and PostGIS. Visitors use the HTTPS URL while the developers’ computers are off.</p><p>Render forwards browser requests to Waitress, which runs the Flask application. Flask serves the page and API responses and uses Psycopg to query the hosted database. The connection is supplied through DATABASE_URL. Local development databases remain independent.</p><p>The deployment is defined in render.yaml. Startup creates missing database objects, registers the collection sources, and starts the scheduler. Publishing new application code preserves the separate database and its collected jobs.</p><p>The public hostname is allowed by the application configuration. HTTPS-aware responses preserve the same-origin checks used by the manual collection control. The health endpoint, /api/health, checks that the application can reach its database.</p><p>The free web service sleeps when idle, pausing its in-process collection scheduler. The free database expires after 30 days. Continuous collection or longer access requires another hosting or retention plan.</p><p>The technical memo records the requirement, alternatives, reasons, costs, and conditions for changing this hosting decision. This document describes the implemented extension examples.</p><p class="small">Implementation: render.yaml, server.py, hub/config.py, and hub/db.py. <a href="https://asu-internship-hub.onrender.com/">Public application</a></p></section></main>
 </body>
 </html>
