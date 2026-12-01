@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>Jesus Marin Diaz - Advanced Technical Extension</title>
+<title>Advanced Technical Extension</title>
 <link href="report.css" rel="stylesheet"/>
 </head>
 <body>
@@ -15,7 +15,7 @@
 <p><strong>Code:</strong> <a href="https://github.com/jmarindiaz95/ASU_Internship_Hub">https://github.com/jmarindiaz95/ASU_Internship_Hub</a></p>
 </div>
 <h1>Automatic collection with PostGIS</h1>
-<p class="meta">Jesus Marin Diaz. GIS 598. November 30, 2026. Individual advanced extension.</p>
+<p class="meta">ASU Internship Hub. GIS 598. November 30, 2026. Advanced technical extension.</p>
 <p>The advanced extension is the automatic collection system connected to PostGIS. We needed to update listings from several websites without rebuilding a spreadsheet each time. Python runs the collection and writes the updates to the database.</p>
 <p>The scheduler checks which sources are due. Source adapters read the listings, the processing functions assign fields and labels, and the database adds or updates each record. It stores source URLs, check dates, and supporting text. This code is in <code>hub/collectors.py</code>, <code>hub/pages.py</code>, <code>hub/domain.py</code>, and <code>hub/locations.py</code>.</p>
 <p>Each accepted listing is saved as it is read. If a later page fails, the records already saved remain available. Locks prevent overlapping collection runs. The system also keeps different versions of description text when it changes. Users can inspect source information without waiting for the whole collection to finish.</p>
