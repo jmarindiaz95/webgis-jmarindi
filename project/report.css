@@ -1,0 +1,51 @@
+*{box-sizing:border-box}
+html{background:white;color:#222;font:15px/1.5 Arial,Helvetica,sans-serif}
+body{margin:0}
+a{color:#274d6d;overflow-wrap:anywhere}
+.toolbar{max-width:8.5in;margin:18px auto;display:flex;gap:18px;align-items:center;padding:0 18px;font-size:14px}
+.toolbar button{margin-left:auto;padding:7px 12px;background:white;border:1px solid #777;font:inherit;cursor:pointer}
+.sheet{width:8.5in;margin:25px auto;padding:.45in .6in;border-top:1px solid #ddd;break-after:page}
+.sheet.landscape{width:11in}
+.sheet:last-child{break-after:auto}
+.document-links{font-size:10pt;margin-bottom:18px}
+.document-links p{margin:3px 0}
+h1{font-size:24pt;line-height:1.2;margin:0 0 12px}
+h2{font-size:16pt;line-height:1.25;margin:18px 0 10px}
+.sheet>h2:first-child{margin-top:0}
+p{margin:0 0 11px}
+.meta,.small{font-size:10pt}
+table{width:100%;border-collapse:collapse;font-size:10pt;line-height:1.35;margin:12px 0}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid #ccc;padding:6px 7px}
+th{background:#f4f4f4}
+thead{display:table-header-group}
+tr{break-inside:avoid}
+ol{padding-left:22px;margin:10px 0}
+li{margin-bottom:7px}
+code{font:9.5pt "Courier New",monospace;overflow-wrap:anywhere}
+figure{margin:16px 0;break-inside:avoid}
+figure img{display:block;width:100%;height:auto;object-fit:contain}
+figcaption{font-size:9pt;line-height:1.4;margin-top:6px;color:#444}
+.overview{max-height:2.8in}
+.detail{max-height:3.1in}
+.transit{max-height:2.7in}
+.diagram{max-height:4.85in}
+.references{list-style:none;padding:0;font-size:9.5pt;line-height:1.4}
+.references li{margin-bottom:6px}
+.memo h1{font-size:21pt}
+@page{size:Letter;margin:.6in}
+@page diagram{size:Letter landscape;margin:.45in .5in}
+@media print{
+  html{font-size:10.5pt;line-height:1.42}
+  .toolbar{display:none}
+  .sheet{width:auto;margin:0;padding:0;border:0}
+  .sheet.landscape{page:diagram;width:auto}
+  h1,h2{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  a{text-decoration:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media screen and (max-width:900px){
+  .sheet,.sheet.landscape{width:100%;padding:20px}
+  .toolbar{flex-wrap:wrap}
+  h1{font-size:22pt}
+}

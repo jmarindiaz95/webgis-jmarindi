@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ASU Internship Hub report</title>
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+  <nav class="toolbar" aria-label="Document tools">
+    <a href="technical-memo.html">Technical memo</a>
+    <button type="button" onclick="window.print()">Save as PDF</button>
+  </nav>
+  <main>
+    <section class="sheet" id="introduction">
+      <div class="document-links">
+        <p><strong>Application:</strong> <a href="https://asu-internship-hub.onrender.com/">https://asu-internship-hub.onrender.com/</a></p>
+        <p><strong>Code:</strong> <a href="https://github.com/jmarindiaz95/ASU_Internship_Hub">https://github.com/jmarindiaz95/ASU_Internship_Hub</a></p>
+      </div>
+      <h1>ASU Internship Hub</h1>
+      <p class="meta">Team project report. November 30, 2026.<br>Jennifer Lavoe Yawa, Yahya Mohamed, Ryan Bishop,<br>Jesus Marin Diaz, and Naji Araiza.</p>
+      <p>Finding an internship or a job can take time because postings are spread across different websites. Students also need to know where a job is located, what schedule it requires, and whether it fits their interests. We built ASU Internship Hub to put this information in one place.</p>
+      <p>The application shows job listings on a map near ASU's Tempe campus. Users can search, apply filters, read job details, and follow the original application link. The distance slider measures up to 30 miles from ASU Memorial Union. Users can turn bus and light rail routes on or off. The app does not calculate a transit trip.</p>
+      <p>Our first research focused on finance. The current collection covers 18 career disciplines and includes other jobs as well as internships. Students can choose the internship filter to narrow the results.</p>
+      <p>We chose filters that help students compare a job with their classes and other commitments. An internship can still require full time hours, and a hybrid position does not necessarily offer a flexible schedule. These details are kept separate so users can make their own comparison.</p>
+      <p>We started from our proposal wireframe, with filters on the left, the map in the center, and cards on the right. We kept this layout on wide screens. On smaller screens, the cards move below the map. Longer job information opens in a separate window.</p>
+      <figure>
+        <img class="overview" src="assets/app-overview.jpg" alt="The application with filters, a map, and job listings.">
+        <figcaption>Figure 1. The public application. Our <a href="https://github.com/jmarindiaz95/webgis-jmarindi/blob/main/project/wireframe-original.png">original wireframe</a> shows the starting design.</figcaption>
+      </figure>
+
+    </section>
+
+    <section class="sheet" id="data">
+      <h2>Data collection</h2>
+      <p>We used the original workbook to decide which columns and filters we needed. The public database was then filled by Python scripts reading eight sources. The workbook examples alone are not shown as current jobs.</p>
+      <table>
+        <thead><tr><th>Source</th><th>What Python reads</th><th>Check interval</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://career.eoss.asu.edu/jobs/feed/">ASU Career Services</a></td><td>RSS feed and linked job pages</td><td>1 hour</td></tr>
+          <tr><td><a href="https://careers.pageuppeople.com/1045/cw/en-us/listing/">State of Arizona</a></td><td>HTML pages</td><td>3 hours</td></tr>
+          <tr><td><a href="https://boards-api.greenhouse.io/v1/boards/carvana/jobs">Carvana</a></td><td>Greenhouse JSON</td><td>3 hours</td></tr>
+          <tr><td><a href="https://boards-api.greenhouse.io/v1/boards/axon/jobs">Axon</a></td><td>Greenhouse JSON</td><td>3 hours</td></tr>
+          <tr><td><a href="https://boards-api.greenhouse.io/v1/boards/onemedical/jobs">One Medical</a></td><td>Greenhouse JSON</td><td>3 hours</td></tr>
+          <tr><td><a href="https://khalsacpa.com/careers/">Khalsa McBrearty</a></td><td>Employer career pages</td><td>6 hours</td></tr>
+          <tr><td><a href="https://www.wpdcpa.com/careers/job-openings/">Wallace Plese + Dreher</a></td><td>Employer career pages</td><td>6 hours</td></tr>
+          <tr><td><a href="https://www.accuproadvisors.com/resources/careers">AccuPro Advisors</a></td><td>A known career page</td><td>6 hours</td></tr>
+        </tbody>
+      </table>
+      <p>The scripts download the pages or responses, find individual listings, and extract titles, employers, descriptions, dates, and application links. They use Requests, BeautifulSoup, and JSON or XML parsing. Collection follows configured page limits and checks the sources' automated access rules.</p>
+      <p>JSON sources provide named fields that Python can read directly. RSS feeds provide links to job pages. For HTML sources, the code uses selectors to find the title and description. Some adapters follow additional results pages. This approach covers the configured websites, rather than searching the entire web.</p>
+      <p>Python rules assign categories using words such as “audit,” “tax,” or “software.” Other rules identify internships, working hours, and work arrangements. Schedule tags keep the supporting sentence. Exclusions prevent wording such as “flexible spending account” from becoming a flexible hours tag. Information that is missing or not recognized stays unknown.</p>
+      <p>Job addresses have priority. If one is not available, the code can look for a company office or headquarters. These are labeled as references. Address lookups supply approximate coordinates; unclear locations remain in the list without a marker.</p>
+      <h2>Database</h2>
+      <p>PostgreSQL stores employers, opportunities, locations, and source records in separate tables. <code>companies</code> stores employers, while <code>opportunities</code> stores each position and its attributes. This lets several jobs share one employer record. <code>locations</code> stores addresses and map points, and <code>opportunity_locations</code> connects them to jobs. A job can have more than one location. PostGIS stores points in EPSG:4326 and uses <code>ST_Distance</code> to calculate straight line distance from Memorial Union [5,6].</p>
+      <p>New records are added and existing records are updated. The database keeps source links, check dates, and changed descriptions. It is not emptied after each collection or deployment. Matching is mainly based on URLs, so the same job under different URLs can still appear more than once.</p>
+    </section>
+
+    <section class="sheet landscape" id="architecture">
+      <h2>Architecture</h2>
+      <p>The top row shows how a search reaches the database and returns to the browser. The lower part shows how listings are collected. Components inside the Render boundary run online.</p>
+      <figure>
+        <img class="diagram" src="assets/architecture-final.svg" alt="The application architecture, including the browser, server, database, map services, and collection scripts.">
+        <figcaption>Figure 2. Implemented architecture. OpenStreetMap supplies map tiles. Transit routes are separate GeoJSON files, rather than tables in the job database.</figcaption>
+      </figure>
+      <p>Render provides the public HTTPS connection. Waitress receives the request and passes it to Flask. Flask selects the Python function for the requested page or filters, then uses Psycopg to query PostgreSQL. The database returns matching records and calculated distances. Results reach the browser as HTML, JSON, or GeoJSON, and JavaScript and Leaflet display the cards and map points [2,4]. The web application and database are separate hosted services, so publishing new code preserves the stored jobs.</p>
+    </section>
+
+    <section class="sheet" id="user-guide">
+      <h2>User instructions</h2>
+      <ol>
+        <li>Open the public URL. No account is needed. The free service may take about a minute to wake up after being idle.</li>
+        <li>Search for a title, employer, or phrase. Choose career disciplines and an opportunity type. Working hours, work arrangement, and schedule flexibility are separate filters.</li>
+        <li>Choose hourly or annual pay before setting a minimum or sorting by pay. “Not stated” means the amount was unavailable or not extracted.</li>
+        <li>Adjust the distance slider. “Mapped” shows records with map locations. “Location unclear” shows unresolved records, which may remain listed even at a small radius.</li>
+        <li>Drag or zoom the map. Select a marker or use “View details” on a card. Check whether the point is a worksite or a company reference.</li>
+        <li>Read the source dates and details, then follow “Application details” to the original website. Applications are submitted there.</li>
+        <li>Toggle bus and light rail routes separately. Use “Reset” to clear filters and “Load more opportunities” to add more cards and map points.</li>
+      </ol>
+      <p>The date a listing was first found is separate from its last source check and its original posting date. Closed listings, missing pages, passed deadlines, and records without a recent successful check are excluded from current results. A failed connection alone does not establish that a job has closed.</p>
+      <figure>
+        <img class="detail" src="assets/app-details.jpg" alt="A job details window with employment and location information.">
+        <figcaption>Figure 3. Job details and source information.</figcaption>
+      </figure>
+      <p>If no results appear, clear some filters or expand the radius. “Data sources” shows collection results. “Check sources now” requests collection, while “Show latest jobs” updates the list. Reloading the browser only reads stored results. A full user guide is included in the application repository.</p>
+    </section>
+
+    <section class="sheet" id="extension">
+      <h2>Automatic collection</h2>
+      <p>The advanced extension is the automatic collection system connected to PostGIS. We needed to update listings from several websites without rebuilding a spreadsheet each time. Python runs the collection and writes the updates to the database.</p>
+      <p>The scheduler checks which sources are due. Source adapters read the listings, the processing functions assign fields and labels, and the database adds or updates each record. It stores source URLs, check dates, and supporting text. This code is in <code>hub/collectors.py</code>, <code>hub/pages.py</code>, <code>hub/domain.py</code>, and <code>hub/locations.py</code>.</p>
+      <p>Each accepted listing is saved as it is read. If a later page fails, the records already saved remain available. Locks prevent overlapping collection runs. The system also keeps different versions of description text when it changes. Users can inspect source information without waiting for the whole collection to finish.</p>
+      <h2>Testing</h2>
+      <p>In the recorded November 30 snapshot, the public app had 666 available listings. Of these, 522 had map locations or company references and 144 had unclear locations. These are not all internships or confirmed worksites. All eight sources reported a successful latest check. Counts change as collection continues.</p>
+      <p>The full local test suite passed 83 tests with PostgreSQL/PostGIS and Node.js available. Tests cover filters, deadlines, location labels, saved corrections, interface behavior, and transit files. We also checked the public page, details window, and route switches in a browser. Windows restart was tested during development.</p>
+      <p>For example, tests check that expired listings disappear, unresolved locations remain available, and a company reference keeps its label in both cards and map data. Transit tests check that the GeoJSON files contain supported line features. They do not establish that every extracted job attribute or route is current.</p>
+      <p>We found a slow database query after deployment. It was repeatedly converting complete records to JSON. A change to the database view reduced one local query from 1.209 seconds to 0.014 seconds and returned the same count of 675. This was one diagnostic check, not a test of many simultaneous users.</p>
+      <figure>
+        <img class="transit" src="assets/transit-overlays.jpg" alt="Bus and light rail layers enabled on the map.">
+        <figcaption>Figure 4. Transit route overlays. The saved files contain 205 bus and 4 rail features, including directions or segments. These are not counts of unique routes [9].</figcaption>
+      </figure>
+    </section>
+
+    <section class="sheet" id="team-and-limits">
+      <h2>Contributions</h2>
+      <p>The October 14 notes list proposed filters and job categories. We divided the first finance research by category and later assigned HTML, CSS, mapping, database, and data preparation tasks. Members had coordination roles and also helped with other parts of the code.</p>
+      <table>
+        <thead><tr><th>Member</th><th>Recorded work</th></tr></thead>
+        <tbody>
+          <tr><td>Jennifer Lavoe Yawa</td><td>Project coordination, the wireframe assignment, corporate finance research, and original HTML work.</td></tr>
+          <tr><td>Yahya Mohamed</td><td>Database coordination, the architecture assignment, banking research, and the merged transit layers and download script.</td></tr>
+          <tr><td>Ryan Bishop</td><td>Frontend coordination, functional requirements, insurance research, and sidebar and checkbox fixes.</td></tr>
+          <tr><td>Jesús Marín Díaz</td><td>Product and repository coordination, backend and database integration, Docker setup, deployment, and the query fix.</td></tr>
+          <tr><td>Naji Araiza</td><td>Data integration coordination, the problem statement assignment, investment research, original CSS, and transit tests.</td></tr>
+        </tbody>
+      </table>
+      <p>The proposal was added to the course repository on October 28. Version 2 was published in November, transit work was merged for the November 18 prototype, and interface fixes followed. On November 30, we deployed the public version and merged the transit tests.</p>
+      <h2>Limitations</h2>
+      <p>Some websites omit pay, deadlines, or full addresses. Others change their page structure. Text rules can also make mistakes, such as treating a program management title as a career program. Users should check the original posting. The current collection includes senior jobs, so student relevance still needs improvement.</p>
+      <p>Company offices are not always job worksites. Coordinates are approximate, and straight line distance does not show a commute. The transit layers have no stops, schedules, live arrivals, or trip planning. Future work could add these and let students choose a starting location other than campus.</p>
+      <p>The free Render service sleeps when idle, which pauses collection. Its free database expires after 30 days [8]. Keeping the application available longer requires a database and hosting decision. Local and hosted databases are separate and do not synchronize.</p>
+    </section>
+
+    <section class="sheet" id="references">
+      <h2>References</h2>
+      <p class="small">Sources checked November 30, 2026. Career source links are listed in the data section.</p>
+      <ol class="references">
+        <li>[1] Project team. <a href="https://github.com/jmarindiaz95/ASU_Internship_Hub">ASU Internship Hub repository</a>, including source settings, tests, and the changelog. Code baseline: <code>f6a2bff</code>.</li>
+        <li>[2] Leaflet contributors. <a href="https://leafletjs.com/reference-1.9.4.html">Leaflet 1.9.4 documentation</a>.</li>
+        <li>[3] OpenStreetMap contributors. <a href="https://www.openstreetmap.org/copyright">Copyright and license</a>.</li>
+        <li>[4] <a href="https://flask.palletsprojects.com/en/stable/">Flask documentation</a> and <a href="https://docs.pylonsproject.org/projects/waitress/en/stable/">Waitress documentation</a>.</li>
+        <li>[5] PostGIS project. <a href="https://postgis.net/docs/ST_Distance.html">ST_Distance</a>.</li>
+        <li>[6] PostgreSQL Global Development Group. <a href="https://www.postgresql.org/docs/17/tutorial.html">PostgreSQL tutorial</a>.</li>
+        <li>[7] U.S. Census Bureau. <a href="https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html">Geocoding Services API</a>.</li>
+        <li>[8] Render. <a href="https://render.com/docs/web-services">Web services</a> and <a href="https://render.com/docs/free">free plan limits</a>.</li>
+        <li>[9] Valley Metro. ArcGIS <a href="https://services2.arcgis.com/2t1927381mhTgWNC/arcgis/rest/services/ValleyMetroBusRoutes/FeatureServer/0">bus</a> and <a href="https://services2.arcgis.com/2t1927381mhTgWNC/arcgis/rest/services/ValleyMetroRail/FeatureServer/0">rail</a> datasets. Saved November 17, 2026.</li>
+        <li>[10] Docker. <a href="https://docs.docker.com/compose/gettingstarted/">Compose documentation</a>.</li>
+        <li>[11] Project team. <a href="https://github.com/jmarindiaz95/webgis-jmarindi/blob/main/project/proposal.md">Proposal</a>, <a href="https://github.com/jmarindiaz95/webgis-jmarindi/blob/main/project/team-charter.md">charter</a>, and internal working notes supplied by the team.</li>
+      </ol>
+      <h2>Appendix: AI use</h2>
+      <p>We used Codex, from OpenAI, for feedback on planning, task organization, and database design. It also helped generate and revise Python, SQL, and interface code, write and run tests, fix errors, set up Docker and Render, and draft documentation and figures.</p>
+      <p>The team supplied the project idea, research, wireframe, and report draft. AI outputs were checked against the code, tests, and running application. Job data came from the listed sources. The screenshots show the actual app. Each member is responsible for reviewing this shared report and explaining their work. Specific model versions and complete prompt histories were not recorded.</p>
+      <p class="small">The accompanying <a href="https://github.com/jmarindiaz95/webgis-jmarindi/blob/main/project/assets/collection-evidence-2026-11-30.json">API snapshot</a> and <a href="https://github.com/jmarindiaz95/webgis-jmarindi/blob/main/project/assets/validation-2026-11-30.txt">validation notes</a> record the results used here.</p>
+    </section>
+  </main>
+</body>
+</html>

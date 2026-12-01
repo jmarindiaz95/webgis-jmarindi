@@ -1,0 +1,33 @@
+ASU Internship Hub verification record
+Date: November 30, 2026 (America/Phoenix)
+Implementation baseline: f6a2bff
+
+Full local suite:
+  NODE_BINARY=<path to Node.js> .venv/bin/python -m pytest -q
+  Observed result: 83 passed in 3.95s
+  Environment: project Python environment, local PostgreSQL/PostGIS,
+  bundled Node.js enabled for the two offline JavaScript checks.
+  Database integration tests use rolled-back fixture transactions.
+
+Public API snapshot:
+  /api/health: HTTP 200, status=ok, database=connected.
+  /api/meta: HTTP 200; 18 categories; eight sources with last_status=ok.
+  Available=666; mapped=522; location unclear=144.
+  Collection was active. Totals change and mapped includes company references.
+  The separate collection-evidence JSON preserves the observed API response.
+
+Browser observations:
+  Public page, three-column desktop layout, details dialog, bus and rail toggles.
+  Desktop screenshot viewport: 1440 by 960 pixels.
+  Source images are screenshots, not synthetic mockups.
+
+Earlier performance diagnostic:
+  Current effective-record count query: 1.209 seconds.
+  Revised view: 0.014 seconds; same local filtered count of 675.
+  One diagnostic comparison; not a load or scalability benchmark.
+
+Limits:
+  The suite does not establish universal extraction or classification accuracy.
+  Automated transit tests check file structure and supported line geometries,
+  not real-world route currency or operational transit accessibility.
+  No sustained concurrent-user benchmark is claimed.

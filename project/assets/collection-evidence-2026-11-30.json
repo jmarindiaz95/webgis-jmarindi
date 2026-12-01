@@ -1,0 +1,260 @@
+{
+  "public_url": "https://asu-internship-hub.onrender.com",
+  "health": {
+    "database": "connected",
+    "status": "ok"
+  },
+  "metadata": {
+    "automatic_refresh": true,
+    "campus": {
+      "latitude": 33.4177504,
+      "longitude": -111.9343818,
+      "name": "ASU Memorial Union"
+    },
+    "categories": [
+      {
+        "id": "accounting",
+        "label": "Accounting & tax"
+      },
+      {
+        "id": "corporate_finance",
+        "label": "Corporate finance"
+      },
+      {
+        "id": "banking",
+        "label": "Banking"
+      },
+      {
+        "id": "insurance",
+        "label": "Insurance & risk"
+      },
+      {
+        "id": "wealth",
+        "label": "Wealth & financial planning"
+      },
+      {
+        "id": "technology",
+        "label": "Technology & software"
+      },
+      {
+        "id": "engineering",
+        "label": "Engineering"
+      },
+      {
+        "id": "healthcare",
+        "label": "Healthcare"
+      },
+      {
+        "id": "education",
+        "label": "Education"
+      },
+      {
+        "id": "operations",
+        "label": "Operations & logistics"
+      },
+      {
+        "id": "sales_marketing",
+        "label": "Sales & marketing"
+      },
+      {
+        "id": "administration",
+        "label": "Administration & customer service"
+      },
+      {
+        "id": "public_service",
+        "label": "Public service"
+      },
+      {
+        "id": "legal",
+        "label": "Legal & compliance"
+      },
+      {
+        "id": "construction",
+        "label": "Construction & skilled trades"
+      },
+      {
+        "id": "hospitality",
+        "label": "Hospitality & retail"
+      },
+      {
+        "id": "science",
+        "label": "Science & research"
+      },
+      {
+        "id": "other",
+        "label": "Other careers"
+      }
+    ],
+    "counts": {
+      "current_count": 522,
+      "review_count": 144,
+      "total_count": 666
+    },
+    "max_verification_age_days": 7,
+    "recent_runs": [
+      {
+        "discovered": 0,
+        "finished_at": null,
+        "message": null,
+        "name": "ASU Career Services \u00b7 public RSS",
+        "status": "running",
+        "updated": 0
+      },
+      {
+        "discovered": 7,
+        "finished_at": "2026-11-30T23:26:34.462728+00:00",
+        "message": "Connected. 7 matching links found; 7 listings read.",
+        "name": "Wallace Plese + Dreher",
+        "status": "ok",
+        "updated": 7
+      },
+      {
+        "discovered": 27,
+        "finished_at": "2026-11-30T23:26:16.462885+00:00",
+        "message": "27 Phoenix-area roles found; 27 listings read across all career areas.",
+        "name": "One Medical \u00b7 Phoenix-area careers",
+        "status": "ok",
+        "updated": 27
+      },
+      {
+        "discovered": 4,
+        "finished_at": "2026-11-30T23:25:46.861166+00:00",
+        "message": "Connected. 4 matching links found; 4 listings read.",
+        "name": "Khalsa McBrearty",
+        "status": "ok",
+        "updated": 4
+      },
+      {
+        "discovered": 135,
+        "finished_at": "2026-11-30T23:25:35.563228+00:00",
+        "message": "135 Phoenix-area roles found; 135 listings read across all career areas.",
+        "name": "Carvana \u00b7 Phoenix-area careers",
+        "status": "ok",
+        "updated": 135
+      },
+      {
+        "discovered": 379,
+        "finished_at": "2026-11-30T23:23:08.058698+00:00",
+        "message": "Connected. 379 matching links found; 380 listings read. 1 old listing page(s) unavailable and hidden from current results.",
+        "name": "State of Arizona \u00b7 all careers",
+        "status": "ok",
+        "updated": 380
+      },
+      {
+        "discovered": 109,
+        "finished_at": "2026-11-30T23:14:21.763144+00:00",
+        "message": "109 Phoenix-area roles found; 109 listings read across all career areas.",
+        "name": "Axon \u00b7 Phoenix-area careers",
+        "status": "ok",
+        "updated": 109
+      },
+      {
+        "discovered": 10,
+        "finished_at": "2026-11-30T23:12:19.262622+00:00",
+        "message": "Connected. 10 matching links found; 10 listings read.",
+        "name": "ASU Career Services \u00b7 public RSS",
+        "status": "ok",
+        "updated": 10
+      }
+    ],
+    "refreshing": true,
+    "sources": [
+      {
+        "enabled": true,
+        "id": "accupro",
+        "interval_hours": 6.0,
+        "kind": "single_page",
+        "last_attempt_at": "2026-11-30T23:11:53.752505+00:00",
+        "last_message": "Connected. 1 matching links found; 1 listings read.",
+        "last_status": "ok",
+        "last_success_at": "2026-11-30T23:11:54.861702+00:00",
+        "name": "AccuPro Advisors \u00b7 known career page",
+        "next_refresh_at": "2026-12-01T05:11:53.752505+00:00"
+      },
+      {
+        "enabled": true,
+        "id": "asu",
+        "interval_hours": 1.0,
+        "kind": "rss",
+        "last_attempt_at": "2026-12-01T02:52:21.563789+00:00",
+        "last_message": "Connected. 10 matching links found; 10 listings read.",
+        "last_status": "ok",
+        "last_success_at": "2026-11-30T23:12:19.262622+00:00",
+        "name": "ASU Career Services \u00b7 public RSS",
+        "next_refresh_at": "2026-12-01T03:52:21.563789+00:00"
+      },
+      {
+        "enabled": true,
+        "id": "axon",
+        "interval_hours": 3.0,
+        "kind": "greenhouse",
+        "last_attempt_at": "2026-11-30T23:12:19.452860+00:00",
+        "last_message": "109 Phoenix-area roles found; 109 listings read across all career areas.",
+        "last_status": "ok",
+        "last_success_at": "2026-11-30T23:14:21.763144+00:00",
+        "name": "Axon \u00b7 Phoenix-area careers",
+        "next_refresh_at": "2026-12-01T02:12:19.452860+00:00"
+      },
+      {
+        "enabled": true,
+        "id": "carvana",
+        "interval_hours": 3.0,
+        "kind": "greenhouse",
+        "last_attempt_at": "2026-11-30T23:23:08.162105+00:00",
+        "last_message": "135 Phoenix-area roles found; 135 listings read across all career areas.",
+        "last_status": "ok",
+        "last_success_at": "2026-11-30T23:25:35.563228+00:00",
+        "name": "Carvana \u00b7 Phoenix-area careers",
+        "next_refresh_at": "2026-12-01T02:23:08.162105+00:00"
+      },
+      {
+        "enabled": true,
+        "id": "khalsa",
+        "interval_hours": 6.0,
+        "kind": "employer",
+        "last_attempt_at": "2026-11-30T23:25:35.853839+00:00",
+        "last_message": "Connected. 4 matching links found; 4 listings read.",
+        "last_status": "ok",
+        "last_success_at": "2026-11-30T23:25:46.861166+00:00",
+        "name": "Khalsa McBrearty",
+        "next_refresh_at": "2026-12-01T05:25:35.853839+00:00"
+      },
+      {
+        "enabled": true,
+        "id": "onemedical",
+        "interval_hours": 3.0,
+        "kind": "greenhouse",
+        "last_attempt_at": "2026-11-30T23:25:46.962965+00:00",
+        "last_message": "27 Phoenix-area roles found; 27 listings read across all career areas.",
+        "last_status": "ok",
+        "last_success_at": "2026-11-30T23:26:16.462885+00:00",
+        "name": "One Medical \u00b7 Phoenix-area careers",
+        "next_refresh_at": "2026-12-01T02:25:46.962965+00:00"
+      },
+      {
+        "enabled": true,
+        "id": "az_state",
+        "interval_hours": 3.0,
+        "kind": "html",
+        "last_attempt_at": "2026-11-30T23:14:21.962565+00:00",
+        "last_message": "Connected. 379 matching links found; 380 listings read. 1 old listing page(s) unavailable and hidden from current results.",
+        "last_status": "ok",
+        "last_success_at": "2026-11-30T23:23:08.058698+00:00",
+        "name": "State of Arizona \u00b7 all careers",
+        "next_refresh_at": "2026-12-01T02:14:21.962565+00:00"
+      },
+      {
+        "enabled": true,
+        "id": "wpd",
+        "interval_hours": 6.0,
+        "kind": "employer",
+        "last_attempt_at": "2026-11-30T23:26:16.662218+00:00",
+        "last_message": "Connected. 7 matching links found; 7 listings read.",
+        "last_status": "ok",
+        "last_success_at": "2026-11-30T23:26:34.462728+00:00",
+        "name": "Wallace Plese + Dreher",
+        "next_refresh_at": "2026-12-01T05:26:16.662218+00:00"
+      }
+    ]
+  }
+}
