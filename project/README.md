@@ -1,3 +1,3 @@
-- [Project report](ASU_Internship_Hub_Project_Report.pdf)
-- [Technical memo](Jesus_Marin_Diaz_Technical_Memo.pdf)
-- [Advanced technical extension](ASU_Internship_Hub_Advanced_Extension.pdf)
+- [Group project report](ASU_Internship_Hub_Project_Report.pdf)
+- [Group technical memo](ASU_Internship_Hub_Team_Technical_Memo.pdf)
+- [Individual advanced extension - Jesus Marin Diaz](Jesus_Marin_Diaz_Advanced_Extension.pdf)

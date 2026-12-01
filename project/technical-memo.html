@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="Architecture decision record for the ASU Internship Hub public deployment." name="description"/>
-<title>Technical Memo - Public Application and Persistent PostGIS</title>
+<title>Team Technical Memo - Public Application and Persistent PostGIS</title>
 <link href="report.css" rel="stylesheet"/>
 </head>
 <body class="memo">
@@ -18,7 +18,7 @@
 <section aria-labelledby="memo-title" class="sheet">
 
 <h1 id="memo-title">Public hosting with a separate persistent PostGIS database</h1>
-<p class="meta">Jesus Marin Diaz. GIS 598. November 30, 2026. Technical memo.</p>
+<p class="meta">Team technical memo. GIS 598. November 30, 2026.<br>Jennifer Lavoe Yawa, Yahya Mohamed, Ryan Bishop,<br>Jesus Marin Diaz, and Naji Araiza.</p>
 <p class="compact"><strong>Application:</strong> <a href="https://asu-internship-hub.onrender.com/">asu-internship-hub.onrender.com</a><br/><strong>Code:</strong> <a href="https://github.com/jmarindiaz95/ASU_Internship_Hub">github.com/jmarindiaz95/ASU_Internship_Hub</a></p>
 <h2>Requirement that forced a choice</h2>
 <p>The final application needed a public URL that other people could access for at least a week, independently of a developer’s laptop. It also needed to preserve collected records across application restarts and support the existing Python/PostGIS architecture. A browser-only copy would not provide the database-backed filters or background collection.</p>
@@ -57,7 +57,7 @@
 <h3>Evidence and references</h3>
 <p class="compact">Implementation: <code>render.yaml</code>, <code>server.py</code>, <code>hub/config.py</code>, <code>hub/db.py</code>, and <code>db/schema.sql</code>. Deployment commit <code>e386341</code>; performance correction <code>f6a2bff</code>.</p>
 <p class="compact">[1] Render: <a href="https://render.com/docs/free">free-plan limits</a>, <a href="https://render.com/docs/web-services">web services</a>, and <a href="https://render.com/docs/postgresql-extensions">PostgreSQL extensions</a>. Consulted November 30, 2026.</p>
-<p class="compact">Codex assisted with discussing the hosting choice, configuration, debugging, validation, and drafting this memo. The author is responsible for its content.</p>
+<p class="compact">Codex assisted with discussing the hosting choice, configuration, debugging, validation, and drafting this memo. The team is responsible for its content.</p>
 
 </section>
 </main>
