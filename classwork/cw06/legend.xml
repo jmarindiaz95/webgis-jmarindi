@@ -1,0 +1,4 @@
+<layout>
+  <decoration type="legend" affinity="bottom,right" offset="10,10" size="auto"/>
+  <decoration type="scaleline" affinity="bottom,left" offset="10,10"/>
+</layout>

@@ -141,7 +141,9 @@ document.getElementById("dl").addEventListener("click", async () => {
 
 const WCS = "https://investor-expenditures-norm-next.trycloudflare.com/geoserver/asu_webgis/wcs";
 const COV = "asu_webgis__phoenix_metro_dem_3dep_30m";
-// WCS 2.0 writes the colon as a double underscore
+
+
+
 fetch(WCS + "?service=WCS&version=2.0.1&request=GetCapabilities")
     .then((r) => r.text())
     .then((xml) => {
